@@ -97,5 +97,24 @@ The agents run as background tasks within the FastAPI app. They are initialized 
 - `database.py`: SQLAlchemy models and DB configuration.
 - `deploy.py`: Deployment automation script.
 
+## 🤖 Doc1 Triage Chatbot
+
+A minimizable patient-only triage chatbot (Doc1) is available on the patient dashboard.
+
+### Components
+- `docs/doc1_chat.js` — floating, minimizable widget (injected on `patient_dashboard.html`).
+- `doc1_backend.py` — local Flask backend with provider key rotation (OpenRouter free by default).
+- `supabase/migrations/20261209120000_doc1_triage_chatbot.sql` — `triage_sessions` / `chat_messages` tables.
+- `supabase/functions/doc1-triage/index.ts` — Supabase Edge Function variant (optional, requires secrets).
+
+### Running locally
+1. Start frontend: serve the `docs/` folder (e.g. `python3 -m http.server 9000`).
+2. Start backend: `OPENROUTER_API_KEY=sk-or-... python3 doc1_backend.py` (port 5001).
+3. Open http://localhost:9000, log in as patient, open dashboard, click the Doc1 button.
+4. Override the backend URL at runtime: `window.DOC1_API_URL = 'https://your-api/chat';`
+
+### Supabase setup (optional)
+Set secrets `GROQ_API_KEY`, `CEREBRAS_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` in the Supabase dashboard and deploy `supabase/functions/doc1-triage`; update the widget `FN` URL accordingly.
+
 ---
 *Developed for the Somnia Agentathon.*
